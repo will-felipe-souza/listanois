@@ -1,0 +1,25 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Build
+dist/
+.next/
+out/
+
+# Env
+.env
+.env.*
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+
+# Prisma
+packages/database/prisma/migrations/
+
+# Docker (se usar depois)
+*.pid
