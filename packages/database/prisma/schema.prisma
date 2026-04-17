@@ -1,12 +1,126 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+model Organization {
+  id        String       @id @default(uuid())
+  name      String
+
+  memberships Membership[]
+  eventGroups EventGroup[]
+  venues      Venue[]
+  events      Event[]
+
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id       String @id @default(uuid())
+  name     String
+  email    String @unique
+  password String
+
+  memberships Membership[]
+
+  createdAt DateTime @default(now())
+}
+
+model Membership {
+  id String @id @default(uuid())
+
+  userId String
+  user   User @relation(fields: [userId], references: [id])
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  role String // ADMIN | STAFF
+
+  createdAt DateTime @default(now())
+
+  @@unique([userId, organizationId])
+}
+
+model EventGroup {
+  id   String @id @default(uuid())
+  name String
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  events Event[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([name, organizationId])
+}
+
+model Venue {
+  id   String @id @default(uuid())
+  name String
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  events Event[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([name, organizationId])
+}
+
+model Event {
+  id   String @id @default(uuid())
+  name String
+  date DateTime
+
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  eventGroupId String?
+  eventGroup   EventGroup? @relation(fields: [eventGroupId], references: [id])
+
+  venueId String?
+  venue   Venue? @relation(fields: [venueId], references: [id])
+
+  lists List[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([organizationId])
+}
+
+model List {
+  id   String @id @default(uuid())
+  name String
+
+  eventId String
+  event   Event @relation(fields: [eventId], references: [id])
+
+  guests Guest[]
+
+  createdAt DateTime @default(now())
+
+  @@unique([name, eventId])
+}
+
+model Guest {
+  id   String @id @default(uuid())
+  name String
+  document String?
+
+  listId String
+  list   List @relation(fields: [listId], references: [id])
+
+  checkedIn   Boolean  @default(false)
+  checkedInAt DateTime?
+
+  createdAt DateTime @default(now())
+
+  @@index([listId])
 }
