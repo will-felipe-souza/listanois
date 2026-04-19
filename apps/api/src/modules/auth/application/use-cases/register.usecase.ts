@@ -2,6 +2,7 @@ import { prisma } from "@listanois/database";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import type { z } from "zod";
+import { ConflictError } from "../../../../core/http/app-error";
 import { registerSchema } from "../../validations/auth.schema";
 
 type RegisterInput = z.infer<typeof registerSchema>;
@@ -13,7 +14,7 @@ export class RegisterUseCase {
     });
 
     if (userExists) {
-      throw new Error("User already exists");
+      throw new ConflictError("A user with this email already exists.");
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
