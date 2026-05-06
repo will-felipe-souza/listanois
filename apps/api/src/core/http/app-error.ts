@@ -27,3 +27,10 @@ export class UnauthorizedError extends AppError {
     this.name = "UnauthorizedError";
   }
 }
+
+export class NotFoundError extends AppError {
+  constructor(message: string, details?: ErrorDetails) {
+    super(404, "NOT_FOUND", message, details);
+    this.name = "NotFoundError";
+  }
+}
