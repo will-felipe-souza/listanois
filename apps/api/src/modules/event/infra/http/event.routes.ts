@@ -8,4 +8,5 @@ export async function eventRoutes(app: FastifyInstance) {
   app.addHook("preHandler", authenticate);
 
   app.post("/", controller.create.bind(controller));
+  app.patch("/:id", controller.update.bind(controller));
 }

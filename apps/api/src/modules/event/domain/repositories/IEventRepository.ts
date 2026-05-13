@@ -17,8 +17,17 @@ export type CreatedEvent = {
   updatedAt: Date;
 };
 
+export type UpdateEventData = {
+  name?: string;
+  date?: Date;
+  eventGroupId?: string | null;
+  venueId?: string | null;
+};
+
 export interface IEventRepository {
   existsEventGroupInOrganization(eventGroupId: string, organizationId: string): Promise<boolean>;
   existsVenueInOrganization(venueId: string, organizationId: string): Promise<boolean>;
   create(input: CreateEventInput): Promise<CreatedEvent>;
+  findByIdAndOrganization(id: string, organizationId: string): Promise<CreatedEvent | null>;
+  update(id: string, organizationId: string, data: UpdateEventData): Promise<CreatedEvent>;
 }
